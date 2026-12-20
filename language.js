@@ -27,9 +27,19 @@
   const read = key => { try { return JSON.parse(sessionStorage.getItem(prefix + key)); } catch { return null; } };
   const write = (key, value) => { try { sessionStorage.setItem(prefix + key, JSON.stringify(value)); } catch { /* switching still works */ } };
   const pending = read('pending');
-  if (pending === language) {
-    write('pending', null);
+  // A fast return through the static language link may beat the other
+  // edition's scripts. Only consume that trip from the expected sibling.
+  const sibling = links.find(link => link.dataset.language !== language);
+  const earlyReturn = sibling && pending === sibling.dataset.language &&
+    document.referrer === new URL(sibling.getAttribute('href'), location.href).href;
+  if (pending !== null) write('pending', null);
+  if (pending === language || earlyReturn) {
     const state = read(language);
+    if (earlyReturn && !location.hash && typeof state?.chapter === 'string' &&
+        state.version === 2 && validChapter(state.chapter)) {
+      history.replaceState(history.state, '', state.chapter);
+      intendedChapter = state.chapter;
+    }
     if (state?.version === 2) {
       details.forEach((el, i) => { el.open = Boolean(state.open?.[i]); });
       const diagram = document.querySelector(`[data-diagram="${state.diagram}"]`);
@@ -78,6 +88,7 @@
     const destination = link.href;
     write(language, {
       version: 2,
+      chapter: link.hash,
       open: details.map(el => el.open),
       diagram: document.querySelector('.diagram-tab.active')?.dataset.diagram
     });

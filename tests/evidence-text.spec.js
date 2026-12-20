@@ -63,3 +63,24 @@ for (const [file, label] of [
     }
   });
 }
+
+for (const [from, to, target, back] of [
+  ['index.html', 'en.html', 'en', 'zh-Hant'],
+  ['en.html', 'index.html', 'zh-Hant', 'en']
+]) {
+  test(`${from}: static return before language initialization restores the reading panels`, async ({ page }) => {
+    await page.goto(`/${from}#reading`);
+    await page.locator('#pdfEvidenceLab > summary').click();
+    await page.locator('#evidenceSourceText > summary').click();
+    // Leave the intermediate page's static links usable without its handler.
+    await page.route('**/language.js*', route => route.abort(), { times: 1 });
+    await page.locator(`[data-language="${target}"]`).click();
+    await page.waitForURL(url => url.pathname === '/' + to, { waitUntil: 'load' });
+    await page.locator(`[data-language="${back}"]`).click();
+    await expect(page).toHaveURL(new RegExp(from + '#reading$'));
+    await expect(page.locator('#pdfEvidenceLab')).toHaveJSProperty('open', true);
+    await expect(page.locator('#evidenceSourceText')).toHaveJSProperty('open', true);
+    await page.reload();
+    await expect(page.locator('#pdfEvidenceLab')).toHaveJSProperty('open', false);
+  });
+}
