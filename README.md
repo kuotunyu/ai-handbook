@@ -82,7 +82,7 @@
 
 | 檢查 | 內容 |
 |---|---|
-| Playwright | 14 個測試，在桌面 Chrome 與手機 Pixel 7 兩種裝置設定下執行：無 console error、章節錨點、提問組裝器、Agent 步驟示範、PDF 查證、兩個 Plot 練習、手機選單鍵盤操作、語言切換保留章節與草稿、重型函式庫延遲載入 |
+| Playwright | 65 個測試，在桌面 Chrome、手機 Pixel 7 與 iPhone 13(WebKit)三種裝置設定下執行：無 console error、章節錨點、提問組裝器、Agent 步驟示範、PDF 查證、兩個 Plot 練習、手機選單鍵盤操作、語言切換保留章節與草稿、重型函式庫延遲載入 |
 | axe-core | 不允許 critical 等級的無障礙問題 |
 | [static check](scripts/static-check.mjs) | 錨點與本地檔案引用、必要章節、全站半形括號、文字色對比度下限、英文版不得殘留中文字或中文標點 |
 | [asset budget](scripts/asset-budget.mjs) | 核心檔案與媒體大小上限(單支影片 1.5 MiB、media 資料夾 15 MiB)，影片不得自動播放或預先下載 |
@@ -133,7 +133,7 @@ python -m http.server 4173
 
 # 完整檢查(Vale 與 AutoCorrect 在 CI 另外安裝)
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run check
 ```
 

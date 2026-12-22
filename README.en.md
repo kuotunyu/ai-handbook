@@ -82,7 +82,7 @@ Every push to `main` runs [`quality.yml`](.github/workflows/quality.yml):
 
 | Check | What it covers |
 |---|---|
-| Playwright | 14 tests on desktop Chrome and a Pixel 7 profile: no console errors, chapter anchors, prompt builder, Agent walkthrough, PDF verification, both Plot labs, keyboard use of the phone menu, language switching that keeps the chapter and drafts, lazy loading of heavy libraries |
+| Playwright | 65 tests on each of three profiles, desktop Chrome, Pixel 7 and iPhone 13 (WebKit): no console errors, chapter anchors, prompt builder, Agent walkthrough, PDF verification, both Plot labs, keyboard use of the phone menu, language switching that keeps the chapter and drafts, lazy loading of heavy libraries |
 | axe-core | No critical accessibility violations |
 | [static check](scripts/static-check.mjs) | Anchors and local file references, required sections, half-width brackets, text contrast floors, no Chinese characters or punctuation left in the English edition |
 | [asset budget](scripts/asset-budget.mjs) | Size limits for core files and media (1.5 MiB per video, 15 MiB for `media/`); no autoplay or eager video preload |
@@ -133,7 +133,7 @@ python -m http.server 4173
 
 # Full check (CI installs Vale and AutoCorrect separately)
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run check
 ```
 
