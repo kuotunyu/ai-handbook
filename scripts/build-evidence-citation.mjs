@@ -8,7 +8,7 @@ const end = '<!-- evidence-citation:end -->';
 const source = {
   id: 'lin-carter-2026',
   type: 'report',
-  title: 'Evening Library Hours Pilot: A Teaching Brief',
+  title: 'Evening library hours pilot: A teaching brief',
   author: [
     { given: 'Mei', family: 'Lin' },
     { given: 'James', family: 'Carter' }

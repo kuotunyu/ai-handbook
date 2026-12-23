@@ -104,7 +104,7 @@ test('PDF evidence lab returns to the original source with a build-generated bib
   const lab = page.locator('#pdfEvidenceLab');
   await lab.locator(':scope > summary').click();
   await expect(page.locator('#evidencePdfStatus')).toContainText('第 2 頁 / 2', { timeout: 10000 });
-  await expect(page.locator('#evidenceCitation')).toContainText('Evening Library Hours Pilot', { timeout: 10000 });
+  await expect(page.locator('#evidenceCitation')).toContainText('Evening library hours pilot', { timeout: 10000 });
   await expect(page.locator('#evidenceCitation')).toHaveAttribute('data-generated-by', /Citation\.js/);
   await expect(page.locator('#evidencePdfCanvas')).toBeVisible();
   await page.locator('[data-evidence-page="1"]').click();
